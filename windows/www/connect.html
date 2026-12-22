@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как подключить адаптер · PhoneVisual</title><link rel="stylesheet" href="style.css">
+<style>.guide{max-width:780px;line-height:1.55}.guide .panel{margin-block:14px;padding:18px}.guide li+li{margin-top:.55em}</style>
+</head><body><main class="guide">
+<p><a href="/">← К приёмнику</a></p>
+<h1>Как подключить USB-адаптер</h1>
+<section class="panel">
+<h2>Подключение в Windows</h2>
+<p>Нужен совместимый адаптер на RTL8812BU / RTL8822B с USB 3.0. Проверенная модель — TP-Link Archer T3U Plus (2357:0138).</p>
+<ol>
+<li>Вставьте адаптер напрямую в порт USB 3.0. Закройте другие программы, которые уже используют приёмник.</li>
+<li>Если Windows использует драйвер Realtek, PhoneVisual предложит переключить адаптер на WinUSB. Если подключили Archer после запуска, нажмите <b>Настроить WinUSB</b> в блоке USB и подтвердите запрос Windows.</li>
+<li>Убедитесь, что в блоке USB указан <b>WinUSB</b>. Выберите тип сигнала и нажмите <b>Подключить USB</b>. Если Archer начинает на USB 2.0, PhoneVisual запросит переход на SuperSpeed. После подключения выберите сетку и канал.</li>
+</ol>
+</section>
+<section class="panel">
+<h2>Если Windows отклонила пакет</h2>
+<p>Приложение использует системный WinUSB и вшитый пакет привязки для Archer. Если Windows не доверяет этому пакету, подготовьте WinUSB через <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a>. Включите <b>Options → List All Devices</b>, проверьте ID <b>2357:0138</b> и выберите <b>WinUSB → Replace Driver</b>.</p>
+<p>Для возврата Wi-Fi выберите штатный драйвер TP-Link в диспетчере устройств. При USB 2.0 проверьте порт и кабель.</p>
+</section>
+<section class="panel">
+<h2>Засечка</h2>
+<p>Подключите компьютер к Wi-Fi контроллера и нажмите <b>Подключить</b> в блоке «Засечка» на главном экране.</p>
+</section></main></body></html>

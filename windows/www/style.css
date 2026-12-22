@@ -1,0 +1,149 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font-family: "Segoe UI", sans-serif; background: #10191f; color: #e8f2f4; --ink: #e8f2f4; --muted: #9db1ba; --mint: #58e3cf; --stroke: #344852 }
+body { margin: 0 }
+main { width: min(1450px, 100%); margin: auto; padding: 18px 22px 24px }
+header, .stage-head, .controls { display: flex; align-items: center; gap: 12px }
+header, .stage-head { justify-content: space-between }
+header { margin-bottom: 16px }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 24px; font-weight: 680 }
+.brand svg { color: var(--mint) }
+.layout { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(255px, 1fr); gap: 14px }
+.panel { background: #17252e; border: 1px solid var(--stroke); border-radius: 12px; min-width: 0; padding: 12px }
+.stage-head { min-height: 29px; margin-bottom: 8px; color: var(--muted); font-size: 14px }
+.stage-head b { color: var(--ink); font-size: 17px }
+#screen { --video-ratio: calc(16 / 9); position: relative; display: grid; place-items: center; aspect-ratio: var(--video-ratio); width: 100%; background: #080e12; border-radius: 7px; overflow: hidden }
+#screen[data-aspect="4:3"] { --video-ratio: calc(4 / 3) }
+#screen canvas { position: absolute; display: block; width: 100%; height: 100% }
+#screen #osd { pointer-events: none }
+#empty { grid-area: 1/1; z-index: 1; padding: 10px 16px; color: var(--muted); text-align: center }
+.controls { flex-wrap: wrap; margin-top: 12px }
+button, select { font: inherit; background: #182b36; border: 1px solid #496571; border-radius: 7px; padding: 7px 10px; color: var(--ink) }
+button:enabled, select { cursor: pointer }
+button:enabled:hover, select:hover { border-color: var(--mint) }
+button:disabled { opacity: .48 }
+.primary { background: var(--mint); border-color: var(--mint); color: #0e2225; font-weight: 650 }
+label, #recordState { color: var(--muted); font-size: 14px }
+label select { margin-left: 5px }
+.radio { display: flex; flex-direction: column; align-items: stretch }
+#dial { position: relative; width: min(100%, 300px); aspect-ratio: 1; margin: 3px auto 13px; display: grid; place-content: center }
+#dial::before { content: ""; position: absolute; inset: 14%; border: 1px solid #55727f; border-radius: 50%; pointer-events: none }
+#center { display: grid; gap: 5px; place-content: center; text-align: center; width: 108px; height: 108px; border: 1px solid var(--mint); border-radius: 50% }
+#center b { font-size: 34px; line-height: 1; color: var(--mint) }
+#center span { color: var(--muted); font-size: 13px }
+.channel { position: absolute; transform: translate(-50%, -50%); min-width: 39px }
+.channel[aria-pressed=true] { border-color: var(--mint); background: #23504e; color: #a7fff1 }
+.device { margin-top: 14px }
+.device p { margin: 7px 0 0; color: var(--muted); white-space: pre-line }
+#record[data-active=true] { color: #ff9a94 }
+#screen:fullscreen { border-radius: 0; height: 100vh; width: 100vw; aspect-ratio: auto }
+#screen:fullscreen canvas { width: min(100vw, calc(100vh * var(--video-ratio))); height: min(100vh, calc(100vw / var(--video-ratio))) }
+@media (max-width: 660px) { main { padding: 11px } .layout { grid-template-columns: 1fr } }
+
+#screen #snow { image-rendering: pixelated; pointer-events: none }
+#screen #snow[hidden] { display: none }
+#screen[data-snow=true] #empty { background: #10191fed; color: var(--ink); border-radius: 6px }
+
+#analogControls[hidden] { display: none }
+
+html[data-hosted] #drawDelay { white-space: nowrap; color: var(--mint); margin-left: .5em }
+html[data-hosted] .device p { overflow-wrap: anywhere }
+@media (pointer: coarse) {
+  html[data-hosted] button, html[data-hosted] select { min-height: 44px }
+  html[data-hosted] .channel { min-width: 44px }
+}
+@media (max-width: 660px) {
+  html[data-hosted] header, html[data-hosted] .device .stage-head { flex-wrap: wrap }
+  html[data-hosted] .device-actions { flex-wrap: wrap }
+}
+
+#androidDownload { color: var(--mint); font-weight: 650; margin-inline-start: auto }
+#webHud { position: absolute; z-index: 2; top: 8px; left: 8px; padding: 6px 9px;
+  background: #070e15e6; border-radius: 6px; color: #eefafa; pointer-events: none;
+  font: 600 clamp(11px, 1.5vw, 14px)/1.35 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums }
+.hud-line { display: flex; align-items: center; gap: .65em }
+.hud-line + .hud-line { margin-top: 2px }
+.hud-signal meter { width: 3.2em; height: .8em; accent-color: var(--mint) }
+#hudChannel { color: var(--mint) }
+#hudRecording { color: #ff9a94 }
+
+.usb-guide-link { color: var(--mint, #58e3cf); font-weight: 600 }
+
+/* Desktop receiver workspace */
+:root {
+  background: #111416;
+  color: #eef1f1;
+  --ink: #eef1f1;
+  --muted: #a9b5b8;
+  --mint: #78ddca;
+  --stroke: #30383c;
+}
+main { width: min(1600px, 100%); padding: 20px 24px 24px }
+header { min-height: 48px; margin-bottom: 20px; border-bottom: 1px solid var(--stroke); padding-bottom: 12px }
+.brand { gap: 12px; font-size: 22px; font-weight: 650; letter-spacing: -.025em }
+.top-actions { display: flex; align-items: center; gap: 16px }
+.usb-guide-link { color: var(--muted); font-size: 13px; font-weight: 500; text-underline-offset: 4px }
+.layout { grid-template-columns: minmax(0, 1fr) clamp(272px, 26vw, 344px); gap: 16px; align-items: start }
+.panel { background: #1a1f22; border-radius: 12px; padding: 16px }
+.stage-head { gap: 8px; min-height: 24px; margin-bottom: 12px; font-size: 13px }
+.stage-head b { font-size: 15px; font-weight: 650 }
+.signal-state { display: inline-flex; align-items: center; gap: 8px }
+.signal-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #859296 }
+.signal-state[data-active=true]::before { background: var(--mint) }
+#screen { background: #090b0c; border-radius: 8px }
+#screen #empty { font-size: 14px; color: #c5ced0 }
+#screen[data-snow=true] #empty { background: #111416ef }
+button, select { background: #22292c; border-color: #3a454a; border-radius: 6px; min-height: 34px; padding: 5px 10px }
+button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }
+.primary { background: var(--mint); border-color: var(--mint); color: #132521 }
+.controls { gap: 8px }
+.tune-settings { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 8px }
+.tune-settings label { display: grid; gap: 4px; font-size: 12px }
+.tune-settings select { min-width: 0; width: 100%; margin: 0; font-size: 13px }
+#dial { width: min(100%, 248px); margin: 8px auto 4px }
+#dial::before { border-color: #46565a; background: repeating-conic-gradient(from 0deg, #343f42 0deg 1deg, transparent 1deg 15deg); mask: radial-gradient(transparent 62%, #000 63%) }
+#center { width: 100px; height: 100px; background: #15191b; border-color: #414f50; z-index: 1 }
+#center b { font-variant-numeric: tabular-nums }
+.channel { z-index: 1; min-width: 36px; min-height: 32px; border-color: #465259; font-size: 13px }
+.channel[aria-pressed=true] { background: #214841; color: #b6f5e8; border-color: #6ea897 }
+.receiver-actions { display: grid; grid-template-columns: 1fr auto; margin-top: 0 }
+.receiver-actions #scan { grid-column: 1 / -1 }
+.receiver-options { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--stroke) }
+.receiver-options summary { cursor: pointer; color: var(--muted); font-size: 13px }
+.receiver-options label { font-size: 13px }
+#diversityNote { font-size: 12px; color: var(--muted); line-height: 1.4 }
+.receiver-options a { display: inline-block; margin-top: 12px; color: var(--mint) }
+.receiver-options a[hidden] { display: none }
+.lower-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; margin-top: 16px }
+.lower-panels .device { margin: 0 }
+.device-actions { display: flex; flex-wrap: wrap; gap: 6px }
+.device p { overflow-wrap: anywhere; font-size: 13px; line-height: 1.5 }
+#racePilots { padding-inline-start: 20px; font-size: 13px; font-variant-numeric: tabular-nums }
+#webHud { top: 12px; left: 12px; background: #111416e8; border: 1px solid #ffffff20; padding: 8px 10px; font-size: 12px }
+@media (max-width: 800px) {
+  main { padding: 12px }
+  .layout, .lower-panels { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 470px) {
+  .device .stage-head { align-items: flex-start; flex-wrap: wrap }
+}
+
+#raceOverlay { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap;
+  gap: 4px 12px; padding: 8px 12px; background: #111416ed; border-top: 1px solid #526060;
+  color: #eef1f1; font-size: 13px; font-variant-numeric: tabular-nums; pointer-events: none }
+#raceOverlay[hidden], #raceControls[hidden], #raceLimitRow[hidden] { display: none }
+#raceControls input[type=number] { width: 7em; color: var(--ink); background: #22292c;
+  border: 1px solid #3a454a; border-radius: 6px; padding: 5px 8px; font: inherit }
+#raceControls select { max-width: 100% }
+#raceControls #syncStatus, #raceControls p { font-size: 13px }
+#autoDvrReport { border-top: 1px solid var(--stroke); margin-top: 12px; padding-top: 12px }
+#autoDvrReport h2 { font-size: 14px; margin: 0 }
+#autoDvrLast { color: var(--mint); overflow-wrap: anywhere }
+
+/* HDZero video uses the camera aspect. Its OSD uses a separate 16:9 canvas. */
+#screen[data-digital=true] { aspect-ratio: 16 / 9 }
+#screen[data-digital=true][data-aspect="4:3"]:not(:fullscreen) :is(#video, #snow) { width: 75% }
+#screen[data-digital=true]:fullscreen { aspect-ratio: auto }
+#screen[data-digital=true]:fullscreen #osd {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+}

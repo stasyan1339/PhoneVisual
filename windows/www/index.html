@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhoneVisual</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="brand"><svg width="35" height="24" viewBox="0 0 35 24" fill="none" aria-hidden="true"><path d="M1 12h6l4-8 5 16 6-18 5 10h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>PhoneVisual</div>
+<div class="top-actions"><a id="androidDownload" href="PhoneVisual-Android.apk" download hidden>Скачать APK</a><a class="usb-guide-link" href="connect.html">Как подключить адаптер</a></div></header>
+<div class="layout">
+<section class="panel stage"><div class="stage-head"><b>Видео</b><span id="lock" class="signal-state">Ожидание приёмника</span></div>
+<div id="screen"><canvas id="video" width="1280" height="720"></canvas><canvas id="snow" width="240" height="135" aria-hidden="true" hidden></canvas><canvas id="osd" width="1280" height="720"></canvas><div id="webHud" hidden>
+<div class="hud-line"><strong id="hudChannel"></strong><span id="hudFrequency"></span><span id="hudRecording" hidden></span></div>
+<div class="hud-line"><span id="hudFps">— fps</span><span id="hudDelay" title="Время от получения кадра до вывода на холст">— мс</span></div>
+<div class="hud-line hud-signal"><span>1</span><meter id="hudA" min="0" max="40" value="0" aria-label="SNR тракта A"></meter><span>2</span><meter id="hudB" min="0" max="40" value="0" aria-label="SNR тракта B"></meter></div>
+</div><section id="raceOverlay" aria-label="Результаты гонки" hidden>
+<strong id="racePilot"></strong>
+<span id="raceClock"></span>
+<span><span id="raceMetricLabel"></span> <b id="raceMetric"></b></span>
+<span>Последний <b id="raceLast"></b></span>
+<span>Лучший <b id="raceBest"></b></span>
+<span id="raceFormat"></span>
+<span id="raceLeader"></span>
+</section><div id="empty">Подключите приёмник и выберите канал</div></div>
+<div class="controls"><button id="record" disabled>● Запись</button><button id="fullscreen">На весь экран</button><label>Формат <select id="videoAspect"><option value="auto">Авто</option><option value="4:3">4:3</option><option value="16:9">16:9</option></select></label><label><input id="showOsd" type="checkbox" checked> OSD</label><span id="recordState" role="status"></span></div>
+</section>
+<aside class="panel radio"><div class="stage-head"><b>Приёмник</b><span id="fps">— fps</span></div>
+<div class="tune-settings"><label>Сигнал <select id="signal"><option value="1">HDZero</option><option value="0" selected>Аналог</option></select></label><label>Сетка <select id="band"></select></label></div>
+<div id="dial" aria-label="Выбор канала"><div id="center"><b id="channel">R1</b><span id="frequency">5658 МГц</span></div></div>
+<div class="controls receiver-actions"><button class="primary" id="connect" disabled>Подключить USB</button><button id="stop" disabled>Стоп</button><button id="scan" disabled>Автопоиск</button></div>
+<details class="receiver-options"><summary>Настройки приёма</summary><div id="analogControls" class="controls">
+<label>Картинка <select id="pictureQuality">
+<option value="clean">Чистая</option><option value="original">Исходная</option>
+</select></label>
+<label>FM <select id="fmWidth" title="Смена профиля перезапускает окно">
+<option value="auto">Авто 7–13 МГц</option><option value="wide">13 МГц · тест</option>
+</select></label>
+<label>I/Q <select id="analogRate" title="Частота дискретизации I/Q">
+<option value="2">20 MS/s · основной</option><option value="1">40 MS/s · тест</option>
+</select></label>
+<label id="offsetControl" hidden><input id="offsetTuning" type="checkbox" checked> Настройка со смещением</label>
+<label>Тракты A/B <select id="diversity">
+<option value="1">Обединить</option><option value="2">Лучший тракт</option><option value="0">Только A</option>
+</select></label>
+<span id="diversityNote" hidden>На 40 MS/s используется только A. Выбор трактов применяется на 20 MS/s.</span>
+<label title="Гребёнчатый фильтр цвета для NTSC"><input id="comb" type="checkbox" checked> Гребёнчатый фильтр PAL/NTSC</label>
+</div>
+</details>
+</aside>
+</div>
+<div class="lower-panels"><section class="panel device" id="racePanel"><div class="stage-head"><b>Засечка</b><button type="button" id="raceConnect">Подключить</button></div><p id="raceStatus" role="status">Не подключена</p><div id="raceControls" hidden>
+<div class="controls"><label>Пилот <select id="raceSelect"></select></label><span id="syncStatus"></span></div>
+<div class="controls"><label>Тип гонки <select id="raceType">
+<option value="1">Больше кругов за время</option><option value="2">Лучший круг по кругам</option>
+<option value="3">Сумма времени кругов</option><option value="4">Лучший круг за время</option>
+</select></label>
+<label>Лимит времени, с <input type="number" id="raceDuration" min="1" max="3600" step="0.001" value="90"></label>
+<label id="raceLimitRow">Кругов <input type="number" id="raceLimit" min="1" max="128" value="3"></label>
+<button id="raceSave">Применить</button></div>
+<div class="controls"><button id="raceStart" class="primary">Старт</button><button id="raceStop">Стоп</button>
+<label><input id="raceSound" type="checkbox" checked> Звуковые сигналы</label></div>
+<p id="raceCommand" role="status"></p><ul id="racePilots" hidden></ul>
+<div class="controls auto-dvr"><label><input id="autoDvr" type="checkbox"> Автосохранение лучшего результата</label>
+<label id="autoDvrSeries" hidden>Кругов подряд <select id="autoDvrCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+<button id="autoDvrFolder" type="button" hidden>Выбрать папку DVR</button></div>
+<p id="autoDvrStatus" role="status">Буфер запускается после включения и появления сигнала выбранного пилота.</p><section id="autoDvrReport" class="dvr-report" aria-labelledby="autoDvrReportTitle" hidden>
+<h2 id="autoDvrReportTitle">Отчёт DVR</h2>
+<p id="autoDvrSummary"></p>
+<ol id="autoDvrLaps" class="dvr-laps"></ol>
+<p id="autoDvrOutcome" role="status"></p>
+<p id="autoDvrFile" hidden></p>
+<a id="autoDvrLast" hidden>Скачать последний готовый клип</a>
+</section></div></section>
+<section class="panel device" id="scanPanel" hidden><div class="stage-head"><b>Автопоиск</b><span id="scanProgress" role="status"></span></div><div id="scanResults" class="controls"></div></section>
+<section class="panel device"><div class="stage-head"><b>USB</b><div class="device-actions"><button id="copyRx">Скопировать RX</button><button id="usbTest" disabled>Тест I/Q</button><button id="prepareUsb" hidden>Настроить WinUSB</button><button id="refresh">Обновить</button><button id="exit">Выйти</button></div></div><p id="hardware">Чтение параметров Windows…</p><p id="pictureWarning" hidden>Шумоподавление недоступно: браузер не запустил WebGL2.</p><p id="iq" hidden></p><p id="rxDetails" hidden></p><p id="testDetails" role="status" hidden></p><p id="message" role="status">Загрузка приёмника…</p></section></div>
+</main><script type="module" src="app.js"></script><script type="module" src="race-panel.js"></script></body></html>
+
